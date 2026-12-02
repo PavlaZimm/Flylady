@@ -7,8 +7,11 @@ const MENU_CATEGORIES = [
   { href: "/let-balonem", label: "Let balónem", dot: "bg-purple-500" },
   { href: "/vetrny-tunel", label: "Větrný tunel", dot: "bg-sky-500" },
   { href: "/letecke-simulatory", label: "Letecké simulátory", dot: "bg-blue-500" },
+  { href: "/pilotem-na-zkousku", label: "Pilotem na zkoušku", dot: "bg-indigo-500" },
   { href: "/let-vrtulnikem", label: "Let vrtulníkem", dot: "bg-amber-500" },
+  { href: "/let-stihackou", label: "Let stíhačkou", dot: "bg-slate-600" },
   { href: "/vyhlidkove-lety", label: "Vyhlídkové lety", dot: "bg-green-500" },
+  { href: "/let-vzducholodi", label: "Let vzducholodí", dot: "bg-teal-500" },
 ];
 
 export default function MobileNav() {
@@ -16,17 +19,18 @@ export default function MobileNav() {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-white p-4">
           <div className="flex items-center gap-2">
-            <svg className="h-7 w-7 text-slate-900" fill="currentColor" viewBox="0 0 24 24">
+            <svg className="h-7 w-7 text-slate-900" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
             </svg>
             <span className="text-lg font-bold text-slate-900">Flylady.cz</span>
           </div>
           <button
+            type="button"
             data-close-menu
             className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-900 hover:bg-slate-200 active:scale-95 transition"
             aria-label="Zavřít menu"
           >
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>

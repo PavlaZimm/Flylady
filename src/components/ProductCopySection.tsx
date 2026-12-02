@@ -1,17 +1,5 @@
-import Link from "next/link";
 import type { ProductCopy } from "@/lib/product-copy";
-
-function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return <>{parts.map((part, index) => {
-    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!match) return part;
-    const [, label, href] = match;
-    return href.startsWith("/")
-      ? <Link key={index} href={href} className="font-medium underline underline-offset-2">{label}</Link>
-      : <a key={index} href={href} className="underline underline-offset-2" target="_blank" rel="noopener">{label}</a>;
-  })}</>;
-}
+import { RichText } from "@/components/RichText";
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("cs-CZ", { dateStyle: "long", timeZone: "UTC" }).format(new Date(value));
 
@@ -31,8 +19,8 @@ export function ProductCopySection({ copy, name }: { copy: ProductCopy; name: st
       <Block heading="Pro koho a s jakými limity" items={copy.forWhom} />
       <Block heading="Na co si dát pozor" items={copy.watchOut} />
     </div>
-    <p className="text-xs text-slate-500">
-      Údaje ověřeny {formatDate(copy.checked)} na stránkách nabídky Zážitky.cz{copy.sources.length ? <>: {copy.sources.map((source, index) => <span key={source.url}>{index > 0 && ", "}<a href={source.url} className="underline" target="_blank" rel="noopener">{source.label}</a></span>)}</> : null}. Podmínky se mohou měnit, před koupí je zkontrolujte.
+    <p className="text-xs text-slate-600">
+      Údaje ověřeny {formatDate(copy.checked)} na stránkách nabídky Zážitky.cz{copy.sources.length ? <>: {copy.sources.map((source, index) => <span key={source.url}>{index > 0 && ", "}<a href={source.url} className="underline" target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}</> : null}. Podmínky se mohou měnit, před koupí je zkontrolujte.
     </p>
   </section>;
 }

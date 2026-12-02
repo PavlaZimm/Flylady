@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductGrid } from "@/components/ProductGrid";
 import { getAviationProducts } from "@/lib/feed";
 
@@ -12,11 +13,11 @@ export default async function AllExperiencesPage() {
 
   return (
     <div className="space-y-10">
+      <Breadcrumbs items={[{ name: "Zážitky", href: "/zazitky" }]} />
       {/* Hero header */}
       <header className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 px-6 py-10 text-white sm:px-10">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-50" />
         <div className="relative">
-          <Link href="/" className="text-sm text-slate-400 hover:text-white">
+          <Link href="/" className="text-sm text-slate-300 hover:text-white">
             ← Zpět na hlavní stránku
           </Link>
           <h1 className="mt-4 text-3xl font-bold sm:text-4xl">

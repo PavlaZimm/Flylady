@@ -1,18 +1,5 @@
-import Link from "next/link";
 import type { CategoryConfig } from "@/lib/categories";
-
-// Odstavec s odkazy ve tvaru [text](/url); interní přes Link, externí jako běžný odkaz.
-function RichText({ text }: { text: string }) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return <>{parts.map((part, index) => {
-    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    if (!match) return part;
-    const [, label, href] = match;
-    return href.startsWith("/")
-      ? <Link key={index} href={href} className="font-medium underline underline-offset-2">{label}</Link>
-      : <a key={index} href={href} className="underline underline-offset-2" target="_blank" rel="noopener">{label}</a>;
-  })}</>;
-}
+import { RichText } from "@/components/RichText";
 
 export function CategoryGuide({ category }: { category: CategoryConfig }) {
   if (!category.guide?.length) return null;
@@ -28,8 +15,8 @@ export function CategoryGuide({ category }: { category: CategoryConfig }) {
         </table>
       </div>}
     </div>)}
-    {category.sources?.length ? <p className="text-xs text-slate-500">
-      Zdroje: {category.sources.map((source, index) => <span key={source.url}>{index > 0 && ", "}<a href={source.url} className="underline" target="_blank" rel="noopener">{source.label}</a></span>)}.
+    {category.sources?.length ? <p className="text-xs text-slate-600">
+      Zdroje: {category.sources.map((source, index) => <span key={source.url}>{index > 0 && ", "}<a href={source.url} className="underline" target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}.
     </p> : null}
   </section>;
 }

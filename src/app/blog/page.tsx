@@ -33,7 +33,7 @@ export default async function BlogPage() {
               key={post.slug}
               className="group rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <p className="text-xs uppercase tracking-[0.15em] text-slate-400">
+              <p className="text-xs uppercase tracking-[0.15em] text-slate-600">
                 {post.updated ? `Aktualizováno ${formatPostDate(post.updated)}` : post.date ? formatPostDate(post.date) : "Průvodce"}
               </p>
               <h2 className="mt-2 text-xl font-semibold text-slate-900 transition group-hover:text-slate-700">
@@ -45,7 +45,7 @@ export default async function BlogPage() {
                 className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-slate-900 transition group-hover:gap-2"
               >
                 Číst dál
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
               </Link>

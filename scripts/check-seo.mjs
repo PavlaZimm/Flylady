@@ -62,7 +62,7 @@ await check('/blog/vyhlidkove-lety-pribram', 200, html => {
   assert.doesNotMatch(html, /Kompletní průvodce 2025/);
 });
 await check('/zazitky', 200, html => {
-  assert.match(html, /Název nebo lokalita/);
+  assert.match(html, /Název nebo kraj/);
   assert.doesNotMatch(html, /ověřených zážitků|Garance vrácení peněz/);
 });
 console.log(`${count} complete SEO and content HTTP checks passed.`);

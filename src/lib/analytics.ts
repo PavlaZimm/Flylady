@@ -45,8 +45,9 @@ export function clearAnalyticsCookies() {
   const names = document.cookie.split(";").map((cookie) => cookie.trim().split("=")[0]).filter((name) => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name));
   const parts = window.location.hostname.split(".");
   const domains = ["", ...parts.map((_, index) => parts.slice(index).join(".")).filter((domain) => domain.includes("."))];
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
   for (const name of names) for (const domain of domains) {
-    document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax${secure}${domain ? `; domain=${domain}` : ""}`;
   }
 }
 

@@ -65,7 +65,7 @@ export function CategoryInsights({ category, stats, regions, place, updatedAt }:
           <tbody>
             {stats.rows.map((row) => <tr key={row.product.id} className="border-b border-slate-100 last:border-0">
               <td className="py-3 pr-4"><Link href={`/zazitek/${row.product.slug}`} className="font-medium text-slate-900 underline-offset-2 hover:underline">{row.product.name}</Link></td>
-              <td className="py-3 pr-4 text-slate-600">{row.cheapestLabel ?? "—"}{row.variantCount > 1 && <span className="text-slate-400"> · {row.variantCount} {plural(row.variantCount, "varianta", "varianty", "variant")}</span>}</td>
+              <td className="py-3 pr-4 text-slate-600">{row.cheapestLabel ?? "—"}{row.variantCount > 1 && <span className="text-slate-600"> · {row.variantCount} {plural(row.variantCount, "varianta", "varianty", "variant")}</span>}</td>
               <td className="whitespace-nowrap py-3 text-right font-semibold text-slate-900">{row.minPrice === null ? "na dotaz" : formatCzk(row.minPrice)}</td>
             </tr>)}
           </tbody>

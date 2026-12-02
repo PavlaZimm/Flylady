@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Stránka nenalezena",
   description: "Tato stránka neexistuje. Vraťte se na hlavní stránku a vyberte si letecký zážitek.",
+  robots: { index: false, follow: false },
 };
 
 export default function NotFound() {
@@ -40,7 +41,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/blog/jak-vybrat-letecky-zazitek"
-          className="mt-4 inline-flex rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 press-effect"
+          className="mt-4 inline-flex rounded-full bg-orange-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-800 press-effect"
         >
           Přečíst průvodce
         </Link>

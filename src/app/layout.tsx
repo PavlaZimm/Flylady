@@ -33,15 +33,6 @@ export const metadata: Metadata = {
   },
   description:
     "Darujte nezapomenutelný letecký zážitek. Vyhlídkové lety, tandemové seskoky, simulátory. Nabídky, ceny a průvodce výběrem.",
-  keywords: [
-    "letecké zážitky",
-    "vyhlídkové lety",
-    "tandemové seskoky",
-    "letecké simulátory",
-    "dárkové zážitky",
-    "let vrtulníkem",
-    "let stíhačkou",
-  ],
   authors: [{ name: "Flylady.cz" }],
   creator: "Flylady.cz",
   publisher: "Flylady.cz",
@@ -120,7 +111,7 @@ export default function RootLayout({
           >
             <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
               <Link href="/" className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <svg className="h-7 w-7 text-slate-900" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="h-7 w-7 text-slate-900" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                 </svg>
                 Flylady.cz
@@ -166,7 +157,7 @@ export default function RootLayout({
                 {/* Brand */}
                 <div className="space-y-4">
                   <Link href="/" className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                    <svg className="h-7 w-7 text-slate-900" fill="currentColor" viewBox="0 0 24 24">
+                    <svg className="h-7 w-7 text-slate-900" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
                     </svg>
                     Flylady.cz
@@ -184,8 +175,11 @@ export default function RootLayout({
                     <li><Link href="/let-balonem" className="hover:text-slate-900">Let balónem</Link></li>
                     <li><Link href="/vetrny-tunel" className="hover:text-slate-900">Větrný tunel</Link></li>
                     <li><Link href="/letecke-simulatory" className="hover:text-slate-900">Letecké simulátory</Link></li>
+                    <li><Link href="/pilotem-na-zkousku" className="hover:text-slate-900">Pilotem na zkoušku</Link></li>
                     <li><Link href="/let-vrtulnikem" className="hover:text-slate-900">Let vrtulníkem</Link></li>
+                    <li><Link href="/let-stihackou" className="hover:text-slate-900">Let stíhačkou</Link></li>
                     <li><Link href="/vyhlidkove-lety" className="hover:text-slate-900">Vyhlídkové lety</Link></li>
+                    <li><Link href="/let-vzducholodi" className="hover:text-slate-900">Let vzducholodí</Link></li>
                   </ul>
                 </div>
 
@@ -206,25 +200,25 @@ export default function RootLayout({
                   <h3 className="font-semibold text-slate-900">Proč my?</h3>
                   <ul className="space-y-2 text-sm text-slate-600">
                     <li className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                       Přehled variant a cen
                     </li>
                     <li className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                       Podmínky u každé nabídky
                     </li>
                     <li className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                       Nákup u prodejce
                     </li>
                     <li className="flex items-center gap-2">
-                      <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                       Partner Zážitky.cz
@@ -234,12 +228,12 @@ export default function RootLayout({
               </div>
 
               {/* Bottom bar */}
-              <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-8 text-sm text-slate-500 sm:flex-row">
+              <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-8 text-sm text-slate-600 sm:flex-row">
                 <span>© {new Date().getFullYear()} Flylady.cz — Affiliate partner Zážitky.cz</span>
                 <div className="flex items-center gap-4">
                   <CookieConsent />
                   <span className="flex items-center gap-1.5">
-                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
                     Bezpečný nákup
@@ -251,15 +245,15 @@ export default function RootLayout({
               <div className="mt-6 text-center text-xs text-slate-600">
                 <p>
                   Vytvořila s{" "}
-                  <span className="inline-block animate-pulse text-red-400">&#10084;</span>
+                  <span className="inline-block animate-pulse text-red-500" aria-hidden="true">&#10084;</span>
                   {" "}a nepočítaně šálky kávy{" "}
-                  <span className="inline-block">&#9749;</span>
+                  <span className="inline-block" aria-hidden="true">&#9749;</span>
                   {" "}
                   <a
                     href="https://linklady.cz"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-slate-500 underline decoration-dotted underline-offset-2 transition hover:text-slate-700"
+                    className="font-medium text-slate-600 underline decoration-dotted underline-offset-2 transition hover:text-slate-900"
                   >
                     LinkLady.cz
                   </a>

@@ -4,6 +4,8 @@ import { getPrimaryCategory } from '../src/lib/categories.ts';
 import { pageMetadata } from '../src/lib/seo.ts';
 import { ADDITIONAL_PRODUCT_COPY } from '../src/lib/additional-product-copy.ts';
 import { CONSENT_KEY, affiliateClickParameters, applyAnalyticsConsent, trackEvent } from '../src/lib/analytics.ts';
+import { parseImageUrl } from '../src/lib/feed-parser.ts';
+import nextConfig from '../next.config.ts';
 
 test('affiliate events identify CTA positions without leaking partner IDs or arbitrary data attributes', () => {
   const href = 'https://ehub.cz/system/scripts/click.php?a_aid=private-partner&desturl=https%3A%2F%2Fwww.zazitky.cz%2Ftest';
@@ -61,4 +63,31 @@ test('analytics stays silent without consent, starts after grant and stops immed
     trackEvent('catalog_filter', { filter_type: 'search' });
     assert.equal(calls.length, afterRevoke);
   } finally { delete globalThis.window; }
+});
+
+test('feed image URLs allow trusted HTTPS hosts and local paths while rejecting unsafe or unknown hosts', () => {
+  assert.equal(parseImageUrl('https://alis.zazitky.cz/img/1.jpg'), 'https://alis.zazitky.cz/img/1.jpg');
+  assert.equal(parseImageUrl('https://img.zazitky.cz/img/2.webp'), 'https://img.zazitky.cz/img/2.webp');
+  assert.equal(parseImageUrl('/fotky/test.webp'), '/fotky/test.webp');
+  assert.equal(parseImageUrl('http://alis.zazitky.cz/img/1.jpg'), null);
+  assert.equal(parseImageUrl('https://evil.example/img.jpg'), null);
+  assert.equal(parseImageUrl('//evil.example/img.jpg'), null);
+  assert.equal(parseImageUrl('javascript:alert(1)'), null);
+  assert.equal(parseImageUrl(''), null);
+});
+
+test('production security headers omit unsafe-eval and deprecated directives on public routes', async () => {
+  const rules = await nextConfig.headers();
+  const publicRule = rules.find(rule => rule.source === '/:path*');
+  const adminRule = rules.find(rule => rule.source === '/admin/:path*');
+  assert.ok(publicRule && adminRule);
+  const byKey = Object.fromEntries(publicRule.headers.map(h => [h.key, h.value]));
+  assert.doesNotMatch(byKey['Content-Security-Policy'], /unsafe-eval/);
+  assert.match(byKey['Content-Security-Policy'], /base-uri 'self'/);
+  assert.match(byKey['Content-Security-Policy'], /object-src 'none'/);
+  assert.match(byKey['Content-Security-Policy'], /form-action 'self'/);
+  assert.doesNotMatch(byKey['Permissions-Policy'], /interest-cohort/);
+  assert.equal(byKey['X-XSS-Protection'], '0');
+  const adminByKey = Object.fromEntries(adminRule.headers.map(h => [h.key, h.value]));
+  assert.equal(adminByKey['X-Robots-Tag'], 'noindex, nofollow');
 });

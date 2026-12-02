@@ -60,7 +60,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   return (
     <>
       {/* Structured Data pro SEO */}
-      <ProductSchema product={product} />
+      <ProductSchema product={product} description={copy ? stripLinks(copy.lead) : undefined} />
 
       <div className="space-y-8">
         {/* Breadcrumbs navigace */}
@@ -102,7 +102,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               {product.name}
             </h1>
             {category && (
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-sm text-slate-600">
                 Kategorie: <Link href={`/${category.slug}`} className="underline underline-offset-2 hover:text-slate-900">{category.title}</Link>
               </p>
             )}
@@ -133,16 +133,16 @@ export default async function ProductDetailPage({ params }: PageProps) {
             rel="sponsored nofollow noopener"
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-green-700 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-green-600/25 transition hover:bg-green-800"
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
             Koupit na Zážitky.cz
-            <svg className="h-4 w-4 transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="h-4 w-4 transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </a>
 
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-slate-600">
             Nákup přes Zážitky.cz. Affiliate odkaz: můžeme získat provizi.
           </p>
 
@@ -159,7 +159,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             ) : null}
             {product.location ? (
               <div className="flex items-center gap-3 text-slate-600">
-                <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
@@ -168,14 +168,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
             ) : null}
             {product.deliveryDate ? (
               <div className="flex items-center gap-3 text-slate-600">
-                <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span>{product.deliveryDate}</span>
               </div>
             ) : null}
             <div className="flex items-center gap-3 text-slate-600">
-              <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
               <span>Platnost poukazu ověřte u prodejce</span>
@@ -185,25 +185,25 @@ export default async function ProductDetailPage({ params }: PageProps) {
           {/* Trust signály */}
           <div className="grid grid-cols-2 gap-3 border-t border-slate-100 pt-5 text-xs text-slate-600">
             <div className="flex items-center gap-2">
-              <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
               <span>Podmínky u prodejce</span>
             </div>
             <div className="flex items-center gap-2">
-              <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
               <span>Doručení dle nabídky</span>
             </div>
             <div className="flex items-center gap-2">
-              <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
               <span>Rezervace u pořadatele</span>
             </div>
             <div className="flex items-center gap-2">
-              <svg className="h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="h-4 w-4 text-green-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
               </svg>
               <span>Varianty zážitku</span>
@@ -214,14 +214,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
         {product.imageUrls.length > 1 ? (
           <div className="grid grid-cols-3 gap-3">
-            {product.imageUrls.slice(1, 4).map((url) => (
+            {product.imageUrls.slice(1, 4).map((url, index) => (
               <div
                 key={url}
                 className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-100"
               >
                 <Image
                   src={url}
-                  alt={product.name}
+                  alt={`${product.name} – fotografie ${index + 2}`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 30vw, 350px"

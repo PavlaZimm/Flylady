@@ -4,6 +4,7 @@ import { XMLParser } from "fast-xml-parser";
 const AFFILIATE_CLICK_URL = "https://ehub.cz/system/scripts/click.php";
 const AFFILIATE_PARAMS = { a_aid: "3cd17e7c", a_bid: "c22fc1d9" };
 const AFFILIATE_HOSTS = ["zazitky.cz", "www.zazitky.cz"];
+const IMAGE_HOSTS = new Set(["alis.zazitky.cz", "www.zazitky.cz", "img.zazitky.cz"]);
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -94,6 +95,20 @@ const parseHttpUrl = (url: string) => {
   }
 };
 
+/** Povolí jen bezpečné HTTPS obrázky z povolených hostů nebo lokální cesty (ne //). */
+export const parseImageUrl = (url?: string): string | null => {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "https:" && IMAGE_HOSTS.has(parsed.hostname) ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+};
+
 /** Odkaz na Zážitky.cz obalí partnerským klikem eHUB; jiné domény vrátí beze změny, nebezpečné URL jako "". */
 export const buildAffiliateUrl = (url: string) => {
   const parsed = parseHttpUrl(url);
@@ -132,7 +147,9 @@ const mapItem = (item: RawItem): Product => {
     item.IMGURL3,
     item.IMGURL4,
     item.IMGURL5,
-  ].filter((url): url is string => Boolean(url));
+  ]
+    .map(parseImageUrl)
+    .filter((url): url is string => url !== null);
 
   const id = item.ID ?? "";
   const name = item.PRODUCT ?? "";

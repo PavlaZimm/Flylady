@@ -12,7 +12,7 @@ import { PhotoFigure } from "@/components/PhotoFigure";
 
 // Odkazy na Zážitky.cz v článcích vedou přes partnerský klik a jsou označené jako placené.
 const withAffiliateLinks = (html: string) =>
-  html.replace(/<a href="(https?:\/\/(?:www\.)?zazitky\.cz\/[^"]*)">/g, (_, href: string) => {
+  html.replace(/<a href="(https?:\/\/(?:www\.)?zazitky\.cz(?:\/[^"]*)?)">/g, (_, href: string) => {
     const url = buildAffiliateUrl(href.replace(/&#x26;|&amp;/g, "&"));
     return `<a href="${url.replace(/&/g, "&amp;")}" rel="sponsored nofollow noopener" target="_blank">`;
   });
@@ -47,7 +47,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       publisher: { "@id": absoluteUrl("/#organization") },
       ...(post.date ? { datePublished: post.date } : {}),
       ...(post.updated ? { dateModified: post.updated } : {}),
-      ...(post.coverImage ? { image: absoluteUrl(post.coverImage) } : {}),
+      image: absoluteUrl(post.coverImage ?? "/opengraph-image"),
     }} />
     <Breadcrumbs items={[{ name: "Blog", href: "/blog" }, { name: post.title, href: `/blog/${post.slug}` }]} />
     <header className="max-w-3xl space-y-3">

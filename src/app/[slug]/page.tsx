@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductSection } from "@/components/ProductSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CollectionPageSchema } from "@/components/StructuredData";
 import { CATEGORY_CONFIG, getCategoryBySlug, matchesCategory } from "@/lib/categories";
 import { getAviationProducts, getAviationCatalog } from "@/lib/feed";
 import { getAllPosts } from "@/lib/blog";
@@ -40,6 +41,12 @@ export default async function CategoryPage({ params }: PageProps) {
   const regions = groupByRegion(products);
   const place = commonPlace(regions, stats.offerCount);
   return <div className="space-y-10">
+    <CollectionPageSchema
+      name={place ? `${category.title} ${place}` : category.title}
+      description={category.description}
+      path={`/${slug}`}
+      items={products.map((product) => ({ name: product.name, path: `/zazitek/${product.slug}` }))}
+    />
     <Breadcrumbs items={[{ name: "Zážitky", href: "/zazitky" }, { name: category.title, href: `/${slug}` }]} />
     <header className="max-w-3xl space-y-4"><h1 className="text-3xl font-semibold">{category.title}{place && ` ${place}`}</h1><p>{category.description}</p><p className="text-slate-600">{category.seoText}</p>{stats.minPrice !== null && <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium"><a href="#ceny" className="underline">Ceny od {formatCzk(stats.minPrice)}</a><span className="text-slate-500">{stats.offerCount} {plural(stats.offerCount, "nabídka", "nabídky", "nabídek")}</span>{regions.length > 0 && <a href="#kraje" className="underline">Přehled podle krajů</a>}</p>}</header>
     {category.guide?.length ? <a href="#jak-vybrat" className="inline-block font-medium underline underline-offset-2">Jak vybrat a porovnat nabídky</a> : null}

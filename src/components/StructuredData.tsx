@@ -10,10 +10,16 @@ export const OrganizationSchema = ({ name = "Flylady.cz" }: OrganizationSchemaPr
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name,
     url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
     description: "Letecké zážitky, tipy a inspirace pro všechny, kdo milují létání.",
-    "@id": `${SITE_URL}/#organization`,
   };
 
   return (
@@ -41,7 +47,7 @@ export const WebsiteSchema = ({
     name,
     url: SITE_URL,
     description,
-
+    inLanguage: "cs",
   };
 
   return (
@@ -54,20 +60,30 @@ export const WebsiteSchema = ({
 
 type ProductSchemaProps = {
   product: Product;
+  description?: string;
 };
 
-export const ProductSchema = ({ product }: ProductSchemaProps) => {
+export const ProductSchema = ({ product, description }: ProductSchemaProps) => {
+  const images = product.imageUrls.map((url) => (url.startsWith("http") ? url : `${SITE_URL}${url}`));
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
+    sku: product.id,
     name: product.name,
-    description: product.description,
-    image: product.imageUrls[0],
+    description: description ?? product.description,
+    ...(images.length > 0 ? { image: images.length > 1 ? images : images[0] } : {}),
     url: `${SITE_URL}/zazitek/${product.slug}`,
-    ...(product.minPriceVat !== null ? { offers: {
-      "@type": "Offer", url: product.sellerUrl, priceCurrency: "CZK", price: product.minPriceVat,
-      seller: { "@type": "Organization", name: "Zážitky.cz" },
-    } } : {}),
+    ...(product.minPriceVat !== null
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: product.sellerUrl,
+            priceCurrency: "CZK",
+            price: product.minPriceVat,
+            seller: { "@type": "Organization", name: "Zážitky.cz" },
+          },
+        }
+      : {}),
   };
 
   return (
@@ -78,22 +94,38 @@ export const ProductSchema = ({ product }: ProductSchemaProps) => {
   );
 };
 
-type FAQSchemaProps = {
-  faqs: Array<{ question: string; answer: string }>;
+type CollectionPageSchemaProps = {
+  name: string;
+  description: string;
+  path: string;
+  items: Array<{ name: string; path: string }>;
 };
 
-export const FAQSchema = ({ faqs }: FAQSchemaProps) => {
+export const CollectionPageSchema = ({ name, description, path, items }: CollectionPageSchemaProps) => {
+  const url = `${SITE_URL}${path}`;
   const schema = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    name,
+    description,
+    url,
+    inLanguage: "cs",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    ...(items.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: items.length,
+            itemListElement: items.map((item, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.name,
+              url: `${SITE_URL}${item.path}`,
+            })),
+          },
+        }
+      : {}),
   };
 
   return (
@@ -118,38 +150,6 @@ export const BreadcrumbSchema = ({ items }: BreadcrumbSchemaProps) => {
       name: item.name,
       item: item.url.startsWith("http") ? item.url : `${SITE_URL}${item.url}`,
     })),
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
-    />
-  );
-};
-
-type LocalBusinessSchemaProps = {
-  name?: string;
-};
-
-export const LocalBusinessSchema = ({ name = "Flylady.cz" }: LocalBusinessSchemaProps) => {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name,
-    url: SITE_URL,
-    description: "Affiliate partner Zážitky.cz - letecké zážitky a dárky",
-    priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "CZ",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59",
-    },
   };
 
   return (
